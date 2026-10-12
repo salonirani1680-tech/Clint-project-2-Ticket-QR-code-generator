@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ticket QR Code Generator Worker</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- QRCode.js Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <h1>🎟️ Ticket QR Code Generator & Worker</h1>
+    <p>Generate, manage, scan, and print event tickets effortlessly.</p>
+  </header>
+
+  <main class="container">
+    
+    <!-- Left Column: Controls & Ticket Generation -->
+    <section class="card">
+      <h2>Generate Ticket</h2>
+      <form id="ticketForm">
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" placeholder="e.g. Tech Conference 2026" required>
+        </div>
+
+        <div class="form-group">
+          <label for="attendeeName">Attendee Name</label>
+          <input type="text" id="attendeeName" placeholder="e.g. John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="attendeeEmail">Email Address</label>
+          <input type="email" id="attendeeEmail" placeholder="e.g. john@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="ticketType">Ticket Type</label>
+          <select id="ticketType">
+            <option value="VIP">VIP Pass</option>
+            <option value="General">General Admission</option>
+            <option value="Speaker">Speaker</option>
+            <option value="Staff">Staff</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Generate Ticket QR</button>
+      </form>
+
+      <hr class="divider">
+
+      <h3>Worker Utilities</h3>
+      <div class="button-group">
+        <button id="clearAllBtn" class="btn btn-danger">Clear All Tickets</button>
+        <button id="exportCsvBtn" class="btn btn-secondary">Export to CSV</button>
+      </div>
+    </section>
+
+    <!-- Right Column: Ticket Preview & Active Ticket List -->
+    <section class="card">
+      <h2>Ticket Preview & Print</h2>
+      <div id="ticketBadge" class="ticket-badge">
+        <div class="badge-header">
+          <span id="badgeTicketType" class="badge-type">VIP</span>
+          <h3 id="badgeEventName">Event Name</h3>
+        </div>
+        <div class="badge-body">
+          <div id="qrcode" class="qr-container"></div>
+          <div class="attendee-info">
+            <h4 id="badgeAttendeeName">Attendee Name</h4>
+            <p id="badgeAttendeeEmail">email@example.com</p>
+            <small id="badgeTicketId">ID: TCK-000000</small>
+          </div>
+        </div>
+        <div class="badge-footer">
+          <span>Present this QR Code at the entrance</span>
+        </div>
+      </div>
+
+      <div class="action-buttons">
+        <button id="printTicketBtn" class="btn btn-success" disabled>Print Ticket</button>
+        <button id="downloadQrBtn" class="btn btn-secondary" disabled>Download QR Image</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Section: Ticket Management Table -->
+  <section class="container full-width">
+    <div class="card">
+      <h2>Generated Tickets Log</h2>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Event</th>
+              <th>Attendee</th>
+              <th>Type</th>
+              <th>Created At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ticketTableBody">
+            <!-- Dynamic rows will go here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
